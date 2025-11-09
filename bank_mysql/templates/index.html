@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Bank Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🏦 Bank Management System</h1>
+
+        <form action="/add" method="post">
+            <input type="text" name="name" placeholder="Customer Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="number" step="0.01" name="balance" placeholder="Balance" required>
+            <button type="submit">Add Customer</button>
+        </form>
+
+        <h2>Customer List</h2>
+        <table>
+            <tr>
+                <th>ID</th><th>Name</th><th>Email</th><th>Balance</th><th>Action</th>
+            </tr>
+            {% for c in customers %}
+            <tr>
+                <td>{{ c[0] }}</td>
+                <td>{{ c[1] }}</td>
+                <td>{{ c[2] }}</td>
+                <td>{{ '%.2f' % c[3] }}</td>
+                <td><a href="/delete/{{ c[0] }}" class="del-btn">Delete</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
